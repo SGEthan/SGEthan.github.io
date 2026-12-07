@@ -1,111 +1,277 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TAP3R: Temporal Annealing of Pacing for Recurrent 3D Reconstruction</title>
-  <meta name="description" content="TAP3R: Temporal Annealing of Pacing for Recurrent 3D Reconstruction. Project page coming soon.">
-  <meta property="og:title" content="TAP3R: Temporal Annealing of Pacing for Recurrent 3D Reconstruction">
-  <meta property="og:description" content="Project page coming soon.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sgethan.github.io/research/tap3r/">
+  <meta name="description" content="TAP3R: Temporal Annealing of Pacing for Recurrent 3D Reconstruction. A training-free write-rate schedule for streaming 3D reconstruction.">
   <link rel="canonical" href="https://sgethan.github.io/research/tap3r/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,600%7CNoto+Sans:400,600&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #fff;
-      color: #363636;
-      font-family: "Google Sans", "Noto Sans", Arial, sans-serif;
-      line-height: 1.5;
-    }
-    main {
-      width: min(100% - 2.5rem, 70rem);
-      margin: 0 auto;
-      padding: 4rem 0;
-      text-align: center;
-    }
-    h1 {
-      max-width: 65rem;
-      margin: 0 auto 1.75rem;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      font-weight: 600;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      text-wrap: balance;
-    }
-    .authors {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      column-gap: 1.3rem;
-      row-gap: 0.4rem;
-      font-size: 1.125rem;
-    }
-    .authors li { white-space: nowrap; }
-    sup { font-size: 0.7em; }
-    .affiliations {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.3rem 1.5rem;
-      margin: 1rem 0 0;
-      font-size: 1rem;
-    }
-    .contributions {
-      margin: 0.5rem 0 0;
-      color: #656565;
-      font-size: 0.875rem;
-    }
-    .contributions span { display: inline-block; margin: 0 0.6rem; }
-    .coming-soon {
-      margin: 5rem auto 0;
-      padding: 2.5rem 0;
-    }
-    .coming-soon h2 {
-      margin: 0;
-      font-size: 2rem;
-      font-weight: 600;
-    }
-    @media (max-width: 40rem) {
-      main { padding-top: 2.5rem; }
-      .authors { column-gap: 1rem; font-size: 1rem; }
-      .coming-soon { margin-top: 3rem; }
-    }
-  </style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TAP3R: Temporal Annealing of Pacing for Recurrent 3D Reconstruction">
+  <meta property="og:url" content="https://sgethan.github.io/research/tap3r/">
+  <title>TAP3R: Temporal Annealing of Pacing for Recurrent 3D Reconstruction</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,600|Noto+Sans:400,600|Noto+Sans+Mono" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261206a">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script defer src="./static/js/main.js"></script>
+  <script defer src="./static/js/ratevis.js?v=20261203a"></script>
+  <script defer src="./static/js/method.js?v=20261203c"></script>
+  <script defer src="./static/js/lengthchart.js?v=20261203d"></script>
+  <script defer src="./static/js/posetable.js?v=20261206b"></script>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>TAP3R: Temporal Annealing of Pacing for Recurrent 3D Reconstruction</h1>
-      <ul class="authors" aria-label="Authors">
-        <li>Yichuan Deng<sup>1,*</sup></li>
-        <li>Mohan Cao<sup>1,*</sup></li>
-        <li>Xiuyuan Wu<sup>1,*</sup></li>
-        <li>Wenqi Wang<sup>2</sup></li>
-        <li>Huayu Wang<sup>1</sup></li>
-        <li>Yuguang Li<sup>1,†</sup></li>
-        <li>Zixuan Liu<sup>1,†</sup></li>
-        <li>Linda Shapiro<sup>1,†</sup></li>
-      </ul>
-      <p class="affiliations">
+
+<!-- ============================================================ title -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-1 publication-title"><span class="ours">TAP3R</span>: Temporal Annealing of Pacing<br>for Recurrent 3D Reconstruction</h1>
+      <div class="is-size-5 publication-authors" aria-label="Authors">
+        <span class="author-block">Yichuan Deng<sup>1,*,‡</sup></span>
+        <span class="author-block">Mohan Cao<sup>1,*</sup></span>
+        <span class="author-block">Xiuyuan Wu<sup>1,*</sup></span>
+        <span class="author-block">Wenqi Wang<sup>2</sup></span>
+        <span class="author-block">Huayu Wang<sup>1</sup></span>
+        <span class="author-block">Yuguang Li<sup>1,†</sup></span>
+        <span class="author-block">Zixuan Liu<sup>1,†</sup></span>
+        <span class="author-block">Linda Shapiro<sup>1,†</sup></span>
+      </div>
+      <div class="publication-affiliations">
         <span><sup>1</sup> University of Washington</span>
         <span><sup>2</sup> Boston University</span>
-      </p>
-      <p class="contributions">
+      </div>
+      <div class="publication-contributions">
         <span>* Equal contribution.</span>
         <span>† Advising.</span>
-      </p>
-    </header>
-    <section class="coming-soon" aria-labelledby="coming-soon-title">
-      <h2 id="coming-soon-title">Coming soon</h2>
-    </section>
-  </main>
+        <span>‡ Corresponding author: <a href="mailto:ycdeng@cs.washington.edu">ycdeng@cs.washington.edu</a></span>
+      </div>
+      <div class="publication-venue">Under review</div>
+      <div class="publication-links">
+        <span class="link-block"><a class="button is-dark is-rounded is-disabled" title="coming soon"><span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span></a></span>
+        <span class="link-block"><a class="button is-dark is-rounded" href="https://github.com/SGEthan/tap3r"><span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ teaser -->
+<section class="hero teaser">
+  <div class="container teaser-wide">
+    <div class="hero-body">
+      <p class="swipe-hint">Swipe sideways to see all four columns &rarr;</p>
+      <figure class="strip">
+        <div class="strip-scroll"><div class="strip-inner">
+          <div class="strip-head" aria-hidden="true"><span class="sh-input">Input video</span><span class="sh-cut3r">CUT3R</span><span class="sh-ttt3r">TTT3R</span><span class="sh-tap3r">TAP3R (ours)</span></div>
+          <video autoplay muted loop playsinline preload="auto" poster="./static/images/poster_row_iphone_IMG_3080.jpg">
+            <source src="./static/videos/recon_row_iphone_IMG_3080.mp4?v=20261206c" type="video/mp4">
+          </video>
+        </div></div>
+        <figcaption><b>Lobby loop</b></figcaption>
+      </figure>
+      <figure class="strip">
+        <div class="strip-scroll"><div class="strip-inner">
+          <div class="strip-head" aria-hidden="true"><span class="sh-input">Input video</span><span class="sh-cut3r">CUT3R</span><span class="sh-ttt3r">TTT3R</span><span class="sh-tap3r">TAP3R (ours)</span></div>
+          <video autoplay muted loop playsinline preload="auto" poster="./static/images/poster_row_iphone_IMG_3082.jpg">
+            <source src="./static/videos/recon_row_iphone_IMG_3082.mp4?v=20261206b" type="video/mp4">
+          </video>
+        </div></div>
+        <figcaption><b>Long hall</b></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ abstract -->
+<section class="section has-background-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>Streaming 3D reconstruction requires recurrent models to integrate new observations while retaining geometric information from earlier frames. Repeated strong updates to a fixed-size latent state can erode this accumulated evidence, leading to trajectory drift over long sequences.
+          We find that the preferred memory write rate decreases with sequence horizon, and that its overall magnitude matters more than its allocation across tokens on long indoor streams. Motivated by these findings, we design TAP3R as a training-free streaming reconstruction method with slow and fast recurrent states. A calibrated temporal write rate annealing schedule reduces the slow state's write rate as observations accumulate to preserve geometric context, while a discrepancy-adaptive fast state tracks local motion. Gated pose fusion combines fast relative motion with the slow-state pose reference to maintain global consistency and accurate local tracking. Both states share a frozen backbone but are updated independently. The annealing schedule can also control the mean write rate of existing adaptive gates while preserving their token-wise ordering.
+          On held-out ScanNet++ at 60&nbsp;fps and 4,500 frames, TAP3R achieves an absolute trajectory error of 0.225&nbsp;m compared with 1.070&nbsp;m for TTT3R. Compared with its slow state alone, it reduces rotational relative pose error from 2.246&deg; to 0.658&deg; while retaining comparable trajectory accuracy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ long-horizon results (scene selector) -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Long-horizon reconstruction</h2>
+    <div class="content has-text-justified">
+      <p>Recurrent models such as CUT3R keep a fixed-size memory and can run on arbitrarily long streams, but their reconstructions degrade as the stream grows. TAP3R keeps the backbone frozen and changes only how strongly each frame is written into memory. Pick a stream below.</p>
+    </div>
+    <div class="scene-tabs" data-target="recon-video" data-src="./static/videos/recon_{scene}.mp4?v=20261201b">
+      <button class="scene-tab is-active" data-scene="scannetpp_09c1414f1b" data-caption="09c1414f1b"><img src="./static/images/thumb_scannetpp_09c1414f1b.jpg" alt="living room"><span>Living room</span></button>
+      <button class="scene-tab" data-scene="scannetpp_286b55a2bf" data-caption="286b55a2bf"><img src="./static/images/thumb_scannetpp_286b55a2bf.jpg" alt="two rooms"><span>Two rooms</span></button>
+      <button class="scene-tab" data-scene="tum_fr2_desk" data-caption="fr2_desk"><img src="./static/images/thumb_tum_fr2_desk.jpg" alt="desk"><span>Desk</span></button>
+      <button class="scene-tab" data-scene="scannet_scene0759_00" data-caption="scene0759_00"><img src="./static/images/thumb_scannet_scene0759_00.jpg" alt="office"><span>Office</span></button>
+      <button class="scene-tab" data-scene="7scenes_fire_seq04" data-caption="fire_seq04"><img src="./static/images/thumb_7scenes_fire_seq04.jpg" alt="fire corner"><span>Fire corner</span></button>
+    </div>
+    <div class="media-block">
+      <video id="recon-video" autoplay muted loop playsinline controls preload="auto">
+        <source src="./static/videos/recon_scannetpp_09c1414f1b.mp4?v=20261201b" type="video/mp4">
+      </video>
+    </div>
+    <p class="caption" data-for="09c1414f1b">ScanNet++ 09c1414f1b, first 4,500 frames.</p>
+    <p class="caption" data-for="286b55a2bf" style="display:none">ScanNet++ 286b55a2bf, first 4,500 frames.</p>
+    <p class="caption" data-for="fr2_desk" style="display:none">TUM RGB-D fr2_desk, 2,965 frames.</p>
+    <p class="caption" data-for="scene0759_00" style="display:none">ScanNet scene0759_00, 1,775 frames.</p>
+    <p class="caption" data-for="fire_seq04" style="display:none">7-Scenes fire seq-04, 1,000 frames.</p>
+  </div>
+</section>
+
+<!-- ============================================================ method -->
+<section class="section has-background-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">How TAP3R works</h2>
+    <p class="mhint">Hover or tap a number or a card to light up the matching part of the figure.</p>
+    <figure class="mfig" id="mfig"><img src="./static/images/method_overview.jpg" alt="TAP3R method overview: a frozen CUT3R encoder and decoder update a slow state with a temporal annealing schedule and a fast state with a discrepancy-based write rate; a rotation gate fuses the two poses"></figure>
+    <div class="novel">
+      <div class="nv"><h4><span class="ne" aria-hidden="true">&#10052;&#65039;</span>Training-free on frozen CUT3R</h4><p>Each frame is encoded once.</p></div>
+      <div class="nv"><h4><span class="ne" aria-hidden="true">&#128201;</span>Write less as memory grows</h4><p>The slow state's write rate falls from 0.17 to 0.01 as frames accumulate.</p></div>
+      <div class="nv"><h4><span class="ne" aria-hidden="true">&#127939;</span>A fast state for motion</h4><p>The fast state writes more to changed tokens. This keeps it in step with the camera.</p></div>
+      <div class="nv"><h4><span class="ne" aria-hidden="true">&#128274;</span>Gated pose fusion</h4><p>If the two rotations differ by less than 30&deg;, TAP3R pulls the fast pose toward the slow pose. Otherwise it keeps the fast pose.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ write-rate visualization -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Write-rate visualization</h2>
+    <div class="content has-text-justified">
+      <p>The chart shows the mean write rate at every frame, synced with the input video. <span class="key cut3r">CUT3R</span> writes everything at every frame. <span class="key reject">Red ticks</span> mark frames with a rejected slow pose.</p>
+    </div>
+    <div class="scene-tabs" data-target="rate-video" data-src="./static/videos/input_{scene}.mp4?v=20261201b" data-rates="./static/data/rates_{scene}.json">
+      <button class="scene-tab is-active" data-scene="scannetpp_286b55a2bf"><img src="./static/images/thumb_scannetpp_286b55a2bf.jpg" alt="two rooms"><span>Two rooms</span></button>
+      <button class="scene-tab" data-scene="scannetpp_09c1414f1b"><img src="./static/images/thumb_scannetpp_09c1414f1b.jpg" alt="living room"><span>Living room</span></button>
+      <button class="scene-tab" data-scene="tum_fr2_desk"><img src="./static/images/thumb_tum_fr2_desk.jpg" alt="desk"><span>Desk</span></button>
+      <button class="scene-tab" data-scene="scannet_scene0759_00"><img src="./static/images/thumb_scannet_scene0759_00.jpg" alt="office"><span>Office</span></button>
+      <button class="scene-tab" data-scene="7scenes_fire_seq04"><img src="./static/images/thumb_7scenes_fire_seq04.jpg" alt="fire corner"><span>Fire corner</span></button>
+    </div>
+    <div class="ratevis">
+      <div class="media-block"><video id="rate-video" autoplay muted loop playsinline controls preload="auto"><source src="./static/videos/input_scannetpp_286b55a2bf.mp4?v=20261201b" type="video/mp4"></video></div>
+      <div class="chart-wrap"><canvas id="rate-chart" width="900" height="560"></canvas>
+        <div class="chart-legend">
+          <span style="color:var(--c-cut3r)"><i style="background:var(--c-cut3r)"></i>CUT3R</span>
+          <span style="color:var(--c-ttt3r)"><i style="background:var(--c-ttt3r)"></i>TTT3R mean gate</span>
+          <span style="color:var(--c-tap3r)"><i style="background:var(--c-tap3r)"></i>TAP3R slow state</span>
+          <span style="color:var(--c-reject)"><i style="background:var(--c-reject)"></i>slow pose rejected</span>
+        </div>
+      </div>
+    </div>
+    <div class="readout" id="rate-readout"></div>
+    <p class="caption">Log scale.</p>
+  </div>
+</section>
+
+<!-- ============================================================ why a fast state -->
+<section class="section has-background-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Why a fast state?</h2>
+    <div class="content has-text-justified">
+      <p>Writing less makes the slow state a stable geometric memory. It also makes the slow state react slowly, so on rare frames its pose readout jumps by tens of degrees. TAP3R therefore runs a second, fast state on the same encoding and fuses the two trajectories. If the slow pose and the fast motion differ by more than a threshold, the fusion gate ignores the slow pose and uses only the fast state's pose.</p>
+    </div>
+    <img class="figure-img" src="./static/images/why_fast_state.jpg" alt="slow state alone versus TAP3R">
+    <p class="caption"><b>Why TAP3R needs the fast state.</b> On ScanNet++ at 60&nbsp;fps over 4,500 frames, rotational relative pose error falls from 2.246&deg; for the slow state alone to 0.658&deg; for TAP3R at comparable ATE. Angles in the figure give the rotation error of each drawn camera.</p>
+  </div>
+</section>
+
+<!-- ============================================================ results -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+    <div class="lchart" id="lchart">
+      <div class="chart-head">
+        <div><h3 class="title is-5">Error grows much more slowly with stream length</h3><p class="lc-take"></p></div>
+        <div class="seg2" data-g="set" role="group" aria-label="Dataset"><button type="button" class="on" data-v="spp">ScanNet++ 60 fps</button><button type="button" data-v="tum">TUM RGB-D</button></div>
+      </div>
+      <div class="legend"></div>
+      <div class="lc-panels">
+        <div class="lc-panel" data-m="ate"><div class="lc-ptitle">ATE (m), log scale</div><div class="lc-read" aria-live="polite"></div><div class="lines"><noscript><img class="figure-img no-border" src="./static/images/ate_vs_length.jpg?v=20261202b" alt="ATE and rotation error against stream length"></noscript></div></div>
+        <div class="lc-panel" data-m="are"><div class="lc-ptitle">Rotation error (&deg;), log scale</div><div class="lc-read" aria-live="polite"></div><div class="lines"></div></div>
+      </div>
+      <p class="caption">Hover or drag across either chart to read every method at one length. ScanNet++ uses the held-out streams at 60&nbsp;fps. TUM RGB-D uses its 10 longest static sequences.</p>
+      <details class="numbers"><summary>Numbers</summary><div class="tbl"></div></details>
+    </div>
+
+    <div class="ptable" id="ptable">
+      <div class="chart-head">
+        <h3 class="title is-5">Camera pose on four benchmarks</h3>
+        <div class="seg2" role="group" aria-label="Metric"><button type="button" class="on" data-v="ATE">ATE</button><button type="button" data-v="ARE">ARE</button></div>
+      </div>
+      <div class="pt-tbl table-wrap"><noscript>
+      <table class="table is-narrow is-hoverable is-fullwidth results-table">
+        <thead>
+          <tr><th rowspan="2" class="method">Method</th><th colspan="5" class="grp">ATE (m) &darr;</th><th colspan="5" class="grp g2">ARE (&deg;) &darr;</th></tr>
+          <tr><th>ScanNet</th><th>TUM-dyn</th><th>7-Scenes</th><th>Bonn</th><th>Avg.</th><th class="g2">ScanNet</th><th>TUM-dyn</th><th>7-Scenes</th><th>Bonn</th><th>Avg.</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>CUT3R</td><td>0.734</td><td>0.177</td><td>0.623</td><td>0.347</td><td>0.409</td><td class="g2">46.7</td><td>13.4</td><td>29.87</td><td>32.91</td><td>28.01</td></tr>
+          <tr><td>TTT3R</td><td>0.431</td><td>0.110</td><td>0.431</td><td>0.283</td><td>0.276</td><td class="g2">21.03</td><td>6.62</td><td>16.88</td><td>13.07</td><td>13.24</td></tr>
+          <tr><td>FILT3R</td><td>0.269</td><td>0.0655</td><td>0.184</td><td>0.139</td><td>0.146</td><td class="g2">10.5</td><td>4.43</td><td>5.22</td><td>5.59</td><td>6.07</td></tr>
+          <tr><td>ReCal3R</td><td>0.217</td><td>0.0639</td><td>0.145</td><td>0.111</td><td>0.122</td><td class="g2">8.26</td><td>3.33</td><td>4.23</td><td>4.81</td><td>4.86</td></tr>
+          <tr><td>TTSA3R</td><td>0.357</td><td>0.0943</td><td>0.324</td><td>0.214</td><td>0.220</td><td class="g2">14.88</td><td>5.01</td><td>10.27</td><td>7.75</td><td>8.78</td></tr>
+          <tr class="sep ours"><td>TAP3R</td><td class="best">0.167</td><td class="best">0.0514</td><td class="best">0.0985</td><td class="best">0.0982</td><td class="best">0.0955</td><td class="best g2">5.42</td><td class="best">1.77</td><td class="best">3.04</td><td class="best">4.47</td><td class="best">3.38</td></tr>
+        </tbody>
+      </table>
+      </noscript></div>
+      <p class="caption"><span class="pt-unit">ATE (m), lower is better</span>. Underlined values are the best per column. Each bar is scaled to the worst method in its column; hover a value to compare it with TAP3R. Avg. is the geometric mean across datasets. All methods share the frozen CUT3R weights.</p>
+    </div>
+
+    <h3 class="title is-5" style="margin-top:2rem">Reconstruction</h3>
+    <img class="figure-img no-border" src="./static/images/recon_scannetpp.jpg" alt="reconstruction of two ScanNet++ streams">
+    <p class="caption"><b>Reconstruction of two ScanNet++ streams at 60&nbsp;fps.</b> Each panel shows a method's own point maps, its predicted cameras and the ground-truth camera path in light purple. Panels in one row share the viewpoint and scale. The numbers below each panel give the ATE and ARE of the predicted cameras.</p>
+  </div>
+</section>
+
+<!-- ============================================================ related -->
+<section class="section">
+  <div class="container is-max-desktop related">
+    <h2 class="title is-3">Related work</h2>
+    <div class="content">
+      <ul>
+        <li><a href="https://cut3r.github.io/">CUT3R: Continuous 3D Perception Model with Persistent State</a>. TAP3R uses its frozen backbone.</li>
+        <li><a href="https://rover-xingyu.github.io/TTT3R/">TTT3R: 3D Reconstruction as Test-Time Training</a></li>
+        <li><a href="https://arxiv.org/abs/2603.18493">FILT3R: Latent State Adaptive Kalman Filter for Streaming 3D Reconstruction</a></li>
+        <li><a href="https://arxiv.org/abs/2607.05356">ReCal3R: Reliability-Calibrated Learning Rates for Streaming 3D Reconstruction</a></li>
+        <li><a href="https://arxiv.org/abs/2601.22615">TTSA3R: Training-Free Temporal-Spatial Adaptive Persistent State for Streaming 3D Reconstruction</a></li>
+        <li><a href="https://arxiv.org/abs/2605.16981">AFG: Rethinking the State Update Gate for Long-Sequence Recurrent 3D Reconstruction</a></li>
+        <li><a href="https://hengyiwang.github.io/projects/spanner">Spann3R: 3D Reconstruction with Spatial Memory</a></li>
+        <li><a href="https://vgg-t.github.io/">VGGT: Visual Geometry Grounded Transformer</a></li>
+        <li><a href="https://ykiwu.github.io/Point3R/">Point3R: Streaming 3D Reconstruction with Explicit Spatial Pointer Memory</a></li>
+        <li><a href="https://wzzheng.net/StreamVGGT/">StreamVGGT: Streaming 4D Visual Geometry Transformer</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">BibTeX</h2>
+    <pre class="bibtex"><code>@misc{tap3r2026,
+  title  = {{TAP3R}: Temporal Annealing of Pacing for Recurrent {3D} Reconstruction},
+  author = {Deng, Yichuan and Cao, Mohan and Wu, Xiuyuan and Wang, Wenqi
+            and Wang, Huayu and Li, Yuguang and Liu, Zixuan and Shapiro, Linda},
+  year   = {2026},
+  url    = {https://sgethan.github.io/research/tap3r/}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container is-max-desktop has-text-centered">
+    <p>Page layout borrowed from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> under CC BY-SA 4.0 and from <a href="https://rover-xingyu.github.io/TTT3R/">TTT3R</a>.</p>
+  </div>
+</footer>
+
 </body>
 </html>
